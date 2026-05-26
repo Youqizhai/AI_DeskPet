@@ -1,0 +1,299 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Microsoft YaHei", sans-serif;
+  color: #f6f3ee;
+  background: transparent;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.app-shell {
+  position: relative;
+  width: 560px;
+  height: 560px;
+  overflow: hidden;
+}
+
+.chat-panel {
+  position: absolute;
+  right: 18px;
+  top: 28px;
+  width: 324px;
+  min-height: 394px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(25, 24, 22, 0.9);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.panel-header,
+.composer {
+  -webkit-app-region: no-drag;
+}
+
+.panel-header {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.identity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fbf7f0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #c05f4b;
+}
+
+.status-dot.ready {
+  background: #70bd8f;
+}
+
+.window-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-button,
+.bubble-button,
+.send-button {
+  display: inline-grid;
+  place-items: center;
+  color: #f5eee4;
+  background: rgba(255, 255, 255, 0.08);
+  transition:
+    transform 120ms ease,
+    background 120ms ease,
+    opacity 120ms ease;
+}
+
+.icon-button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.icon-button:hover,
+.bubble-button:hover,
+.send-button:hover:not(:disabled) {
+  background: rgba(234, 187, 110, 0.22);
+}
+
+.icon-button:active,
+.bubble-button:active,
+.send-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.icon-button.danger:hover {
+  background: rgba(214, 88, 72, 0.35);
+}
+
+.settings-form {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.settings-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: #cfc5b8;
+}
+
+.settings-form input {
+  width: 100%;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 0 9px;
+  color: #f7f0e7;
+  background: rgba(0, 0, 0, 0.24);
+  outline: none;
+}
+
+.settings-form input:focus,
+.composer textarea:focus {
+  border-color: rgba(234, 187, 110, 0.72);
+}
+
+.api-hint {
+  margin: 0;
+  font-size: 12px;
+  color: #d7c4a1;
+}
+
+.save-button {
+  justify-self: end;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  padding: 0 11px;
+  color: #201b15;
+  background: #eabb6e;
+}
+
+.chat-body {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.chat-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-body::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.message {
+  max-width: 92%;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  color: #f7efe4;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.message.user {
+  align-self: flex-end;
+  color: #211b14;
+  background: #eabb6e;
+}
+
+.message.error {
+  color: #ffe8df;
+  background: rgba(199, 80, 64, 0.34);
+}
+
+.message.pending {
+  color: #d7c4a1;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr 42px;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 42px;
+  max-height: 86px;
+  resize: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  padding: 8px 10px;
+  color: #f7f0e7;
+  background: rgba(0, 0, 0, 0.24);
+  outline: none;
+}
+
+.composer textarea::placeholder {
+  color: rgba(247, 240, 231, 0.5);
+}
+
+.send-button {
+  width: 42px;
+  height: 42px;
+  align-self: end;
+  border-radius: 7px;
+}
+
+.send-button:disabled {
+  opacity: 0.42;
+}
+
+.bubble-button {
+  position: absolute;
+  right: 34px;
+  top: 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.pet-stage {
+  position: absolute;
+  left: 34px;
+  bottom: 20px;
+  width: 192px;
+  height: 208px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.pet-stage:active {
+  cursor: grabbing;
+}
+
+.pet-sprite {
+  image-rendering: auto;
+  pointer-events: none;
+}
