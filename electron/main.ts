@@ -136,8 +136,7 @@ async function sendChat(message: string, history: unknown): Promise<string> {
     },
     body: JSON.stringify({
       model: settings.model,
-      messages,
-      temperature: 0.7
+      messages
     })
   })
 
